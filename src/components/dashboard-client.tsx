@@ -11,8 +11,8 @@ type DashboardData = {
   resumo: Record<string, number>;
   lancamentos: Lancamento[];
   graficos: {
-    gastosPorCategoria: Array<{ categoria: string; total_centavos: number }>;
-    evolucaoSaldo: Array<{ data: string; saldo_centavos: number }>;
+    gastosPorCategoria: Array<{ categoria: string; total: number }>;
+    evolucaoSaldo: Array<{ data: string; saldo: number }>;
   };
 };
 
@@ -67,7 +67,7 @@ export function DashboardClient() {
                 <XAxis dataKey="categoria" />
                 <YAxis />
                 <Tooltip formatter={(value) => formatCents(Number(value))} />
-                <Bar dataKey="total_centavos" fill="#0f766e" />
+                <Bar dataKey="total" fill="#0f766e" />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -81,7 +81,7 @@ export function DashboardClient() {
                 <XAxis dataKey="data" />
                 <YAxis />
                 <Tooltip formatter={(value) => formatCents(Number(value))} />
-                <Line type="monotone" dataKey="saldo_centavos" stroke="#2563eb" />
+                <Line type="monotone" dataKey="saldo" stroke="#2563eb" />
               </LineChart>
             </ResponsiveContainer>
           </CardContent>
@@ -94,7 +94,7 @@ export function DashboardClient() {
             <thead><tr><Th>Data</Th><Th>Descricao</Th><Th>Tipo</Th><Th>Status</Th><Th className="text-right">Valor</Th></tr></thead>
             <tbody>
               {data.lancamentos.slice(0, 8).map((item) => (
-                <tr key={item.id}><Td>{item.data}</Td><Td>{item.descricao}</Td><Td>{item.tipo}</Td><Td>{item.status}</Td><Td className="text-right">{formatCents(item.valor_centavos)}</Td></tr>
+                <tr key={item.id}><Td>{item.data}</Td><Td>{item.descricao}</Td><Td>{item.tipo}</Td><Td>{item.status}</Td><Td className="text-right">{formatCents(item.valor)}</Td></tr>
               ))}
             </tbody>
           </Table>

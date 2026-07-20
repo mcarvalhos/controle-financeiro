@@ -62,11 +62,11 @@ As credenciais nunca sao enviadas ao frontend. Todas as leituras e escritas acon
 
 O sistema valida e cria automaticamente as abas obrigatorias quando possivel. A primeira linha deve conter exatamente estes cabecalhos:
 
-- `Lancamentos`: `id`, `tipo`, `descricao`, `valor_centavos`, `data`, `data_vencimento`, `data_pagamento`, `categoria_id`, `conta_id`, `cartao_id`, `parcela_id`, `forma_pagamento`, `status`, `observacao`, `created_at`, `updated_at`, `deleted_at`
+- `Lancamentos`: `id`, `tipo`, `descricao`, `valor`, `data`, `data_vencimento`, `data_pagamento`, `categoria_id`, `conta_id`, `cartao_id`, `parcela_id`, `forma_pagamento`, `status`, `observacao`, `created_at`, `updated_at`, `deleted_at`
 - `Categorias`: `id`, `nome`, `tipo`, `ativo`, `created_at`, `updated_at`
-- `Contas`: `id`, `nome`, `tipo`, `saldo_inicial_centavos`, `ativo`, `created_at`, `updated_at`
-- `Cartoes`: `id`, `nome`, `limite_centavos`, `dia_fechamento`, `dia_vencimento`, `conta_pagamento_id`, `ativo`, `created_at`, `updated_at`
-- `Parcelas`: `id`, `compra_id`, `descricao`, `valor_total_centavos`, `valor_parcela_centavos`, `quantidade_parcelas`, `numero_parcela`, `cartao_id`, `categoria_id`, `data_compra`, `data_vencimento`, `status`, `lancamento_id`, `created_at`, `updated_at`
+- `Contas`: `id`, `nome`, `tipo`, `saldo_inicial`, `ativo`, `created_at`, `updated_at`
+- `Cartoes`: `id`, `nome`, `limite`, `dia_fechamento`, `dia_vencimento`, `conta_pagamento_id`, `ativo`, `created_at`, `updated_at`
+- `Parcelas`: `id`, `compra_id`, `descricao`, `valor_total`, `valor_parcela`, `quantidade_parcelas`, `numero_parcela`, `cartao_id`, `categoria_id`, `data_compra`, `data_vencimento`, `status`, `lancamento_id`, `created_at`, `updated_at`
 - `Configuracoes`: `chave`, `valor`
 - `Logs`: `id`, `acao`, `entidade`, `entidade_id`, `dados_anteriores`, `dados_novos`, `created_at`
 
@@ -78,7 +78,7 @@ A tela de importacao aceita CSV com separador `;` ou `,` e as colunas:
 
 `tipo`, `descricao`, `valor`, `data`, `data_vencimento`, `data_pagamento`, `categoria`, `conta`, `forma_pagamento`, `status`, `observacao`
 
-Valores monetarios sao normalizados para centavos. O sistema valida tipo, status, datas, valor positivo, descricao obrigatoria e duplicidade por `tipo + descricao + valor_centavos + data + conta`.
+Valores monetarios sao normalizados para centavos. O sistema valida tipo, status, datas, valor positivo, descricao obrigatoria e duplicidade por `tipo + descricao + valor + data + conta`.
 
 Exportacao CSV esta disponivel em `/api/exportacao`.
 

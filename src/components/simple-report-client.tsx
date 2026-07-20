@@ -33,7 +33,7 @@ export function SimpleReportClient() {
         <CardContent>
           <Table>
             <thead><tr><Th>Categoria</Th><Th className="text-right">Total</Th></tr></thead>
-            <tbody>{data.gastosPorCategoria.map((row: any) => <tr key={row.categoria}><Td>{row.categoria}</Td><Td className="text-right">{formatCents(row.total_centavos)}</Td></tr>)}</tbody>
+            <tbody>{data.gastosPorCategoria.map((row: any) => <tr key={row.categoria}><Td>{row.categoria}</Td><Td className="text-right">{formatCents(row.total)}</Td></tr>)}</tbody>
           </Table>
         </CardContent>
       </Card>
@@ -42,7 +42,7 @@ export function SimpleReportClient() {
         <CardContent>
           <Table>
             <thead><tr><Th>Data</Th><Th className="text-right">Saldo</Th></tr></thead>
-            <tbody>{data.fluxoCaixa.map((row: any, index: number) => <tr key={`${row.data}-${index}`}><Td>{row.data}</Td><Td className="text-right">{formatCents(row.saldo_centavos)}</Td></tr>)}</tbody>
+            <tbody>{data.fluxoCaixa.map((row: any, index: number) => <tr key={`${row.data}-${index}`}><Td>{row.data}</Td><Td className="text-right">{formatCents(row.saldo)}</Td></tr>)}</tbody>
           </Table>
         </CardContent>
       </Card>

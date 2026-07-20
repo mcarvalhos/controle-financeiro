@@ -82,7 +82,7 @@ function ResourceForm({ resource, fixedTipo, onSaved }: { resource: Resource; fi
     return (
       <form onSubmit={submit} className="grid gap-3 md:grid-cols-6">
         {!fixedTipo && <Select value={form.tipo ?? "Despesa"} onChange={(e) => set("tipo", e.target.value)}><option>Despesa</option><option>Receita</option></Select>}
-        <Input required placeholder="Descricao" value={form.descricao ?? ""} onChange={(e) => set("descricao", e.target.value)} className="md:col-span-2" />
+        <Input required placeholder="Descrição" value={form.descricao ?? ""} onChange={(e) => set("descricao", e.target.value)} className="md:col-span-2" />
         <Input required placeholder="Valor. Ex: R$ 1.234,56" value={form.valor ?? ""} onChange={(e) => set("valor", e.target.value)} />
         <Input required type="date" value={form.data ?? ""} onChange={(e) => set("data", e.target.value)} />
         <Input type="date" value={form.data_vencimento ?? ""} onChange={(e) => set("data_vencimento", e.target.value)} />
@@ -98,7 +98,7 @@ function ResourceForm({ resource, fixedTipo, onSaved }: { resource: Resource; fi
   if (resource === "categorias") return <form onSubmit={submit} className={common}><Input required placeholder="Nome" value={form.nome ?? ""} onChange={(e) => set("nome", e.target.value)} /><Select value={form.tipo ?? "Despesa"} onChange={(e) => set("tipo", e.target.value)}><option>Despesa</option><option>Receita</option></Select><Button type="submit"><Plus className="h-4 w-4" /> Salvar</Button></form>;
   if (resource === "contas") return <form onSubmit={submit} className={common}><Input required placeholder="Nome" value={form.nome ?? ""} onChange={(e) => set("nome", e.target.value)} /><Select value={form.tipo ?? "Conta corrente"} onChange={(e) => set("tipo", e.target.value)}><option>Conta corrente</option><option>Conta poupanca</option><option>Dinheiro fisico</option><option>Carteira digital</option><option>Pix</option><option>Investimento</option></Select><Input placeholder="Saldo inicial" value={form.saldo ?? ""} onChange={(e) => set("saldo", e.target.value)} /><Button type="submit"><Plus className="h-4 w-4" /> Salvar</Button></form>;
   if (resource === "cartoes") return <form onSubmit={submit} className={common}><Input required placeholder="Nome" value={form.nome ?? ""} onChange={(e) => set("nome", e.target.value)} /><Input placeholder="Limite" value={form.limite ?? ""} onChange={(e) => set("limite", e.target.value)} /><Input type="number" placeholder="Fechamento" value={form.dia_fechamento ?? ""} onChange={(e) => set("dia_fechamento", e.target.value)} /><Input type="number" placeholder="Vencimento" value={form.dia_vencimento ?? ""} onChange={(e) => set("dia_vencimento", e.target.value)} /><Button type="submit"><Plus className="h-4 w-4" /> Salvar</Button></form>;
-  return <form onSubmit={submit} className={common}><Input required placeholder="Descricao" value={form.descricao ?? ""} onChange={(e) => set("descricao", e.target.value)} /><Input required placeholder="Total" value={form.valor ?? ""} onChange={(e) => set("valor", e.target.value)} /><Input required type="number" placeholder="Parcelas" value={form.quantidade ?? ""} onChange={(e) => set("quantidade", e.target.value)} /><Input required type="date" value={form.data_compra ?? ""} onChange={(e) => set("data_compra", e.target.value)} /><Button type="submit"><Plus className="h-4 w-4" /> Gerar parcelas</Button></form>;
+  return <form onSubmit={submit} className={common}><Input required placeholder="Descrição" value={form.descricao ?? ""} onChange={(e) => set("descricao", e.target.value)} /><Input required placeholder="Total" value={form.valor ?? ""} onChange={(e) => set("valor", e.target.value)} /><Input required type="number" placeholder="Parcelas" value={form.quantidade ?? ""} onChange={(e) => set("quantidade", e.target.value)} /><Input required type="date" value={form.data_compra ?? ""} onChange={(e) => set("data_compra", e.target.value)} /><Button type="submit"><Plus className="h-4 w-4" /> Gerar parcelas</Button></form>;
 }
 
 function buildPayload(resource: Resource, form: Record<string, string>, fixedTipo?: "Receita" | "Despesa") {
@@ -107,7 +107,7 @@ function buildPayload(resource: Resource, form: Record<string, string>, fixedTip
     return {
       tipo,
       descricao: form.descricao,
-      valor_centavos: parseBrazilianCurrencyToCents(form.valor ?? "0"),
+      valor: parseBrazilianCurrencyToCents(form.valor ?? "0"),
       data: form.data,
       data_vencimento: form.data_vencimento ?? "",
       data_pagamento: "",
@@ -121,11 +121,11 @@ function buildPayload(resource: Resource, form: Record<string, string>, fixedTip
     };
   }
   if (resource === "categorias") return { nome: form.nome, tipo: form.tipo ?? "Despesa", ativo: true };
-  if (resource === "contas") return { nome: form.nome, tipo: form.tipo ?? "Conta corrente", saldo_inicial_centavos: parseBrazilianCurrencyToCents(form.saldo ?? "0"), ativo: true };
-  if (resource === "cartoes") return { nome: form.nome, limite_centavos: parseBrazilianCurrencyToCents(form.limite ?? "0"), dia_fechamento: Number(form.dia_fechamento || 1), dia_vencimento: Number(form.dia_vencimento || 1), conta_pagamento_id: "", ativo: true };
+  if (resource === "contas") return { nome: form.nome, tipo: form.tipo ?? "Conta corrente", saldo_inicial: parseBrazilianCurrencyToCents(form.saldo ?? "0"), ativo: true };
+  if (resource === "cartoes") return { nome: form.nome, limite: parseBrazilianCurrencyToCents(form.limite ?? "0"), dia_fechamento: Number(form.dia_fechamento || 1), dia_vencimento: Number(form.dia_vencimento || 1), conta_pagamento_id: "", ativo: true };
   const total = parseBrazilianCurrencyToCents(form.valor ?? "0");
   const quantidade = Number(form.quantidade || 1);
-  return { compra_id: "", descricao: form.descricao, valor_total_centavos: total, valor_parcela_centavos: Math.round(total / quantidade), quantidade_parcelas: quantidade, numero_parcela: 1, cartao_id: "", categoria_id: "", data_compra: form.data_compra, data_vencimento: form.data_compra, status: "Pendente" };
+  return { compra_id: "", descricao: form.descricao, valor_total: total, valor_parcela: Math.round(total / quantidade), quantidade_parcelas: quantidade, numero_parcela: 1, cartao_id: "", categoria_id: "", data_compra: form.data_compra, data_vencimento: form.data_compra, status: "Pendente" };
 }
 
 function defaultStatus(tipo: "Receita" | "Despesa") {
